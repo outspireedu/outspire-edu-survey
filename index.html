@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禾君留学 · 学生背景信息调查</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:wght@400;600;700&display=swap');
+
+  :root {
+    --navy: #1B2A4A;
+    --navy-light: #2C3E6B;
+    --navy-dark: #0F1A2E;
+    --gold: #C9A84C;
+    --gold-light: #E0C878;
+    --gold-dark: #A88B35;
+    --cream: #FAF8F3;
+    --white: #FFFFFF;
+    --gray-50: #F8F9FA;
+    --gray-100: #F1F3F5;
+    --gray-200: #E9ECEF;
+    --gray-300: #DEE2E6;
+    --gray-400: #CED4DA;
+    --gray-500: #ADB5BD;
+    --gray-600: #868E96;
+    --gray-700: #495057;
+    --gray-800: #343A40;
+    --red: #E74C3C;
+    --green: #27AE60;
+    --blue: #3498DB;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--cream);
+    color: var(--gray-800);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 50%, var(--navy-light) 100%);
+    color: var(--white);
+    padding: 40px 0 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+  .header-content {
+    position: relative;
+    z-index: 1;
+  }
+  .header .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+  .header .subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+  .gold-line {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 16px auto;
+  }
+
+  /* Step Indicator */
+  .step-indicator {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .steps-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    padding: 0 20px;
+  }
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+  .step-item:hover { background: var(--gray-50); }
+  .step-item.active { background: rgba(27,42,74,0.06); }
+  .step-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    border: 2px solid var(--gray-300);
+    color: var(--gray-500);
+    transition: all 0.3s;
+    flex-shrink: 0;
+  }
+  .step-item.active .step-number {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+  .step-item.completed .step-number {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--white);
+  }
+  .step-label {
+    font-size: 13px;
+    color: var(--gray-500);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .step-item.active .step-label { color: var(--navy); }
+  .step-item.completed .step-label { color: var(--gold-dark); }
+  .step-connector {
+    width: 30px;
+    height: 2px;
+    background: var(--gray-200);
+    flex-shrink: 0;
+  }
+  .step-connector.completed { background: var(--gold); }
+
+  /* Main Content */
+  .main-content {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px 60px;
+  }
+
+  /* Module Panel */
+  .module-panel {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .module-panel.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Card */
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 36px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+    border: 1px solid var(--gray-200);
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .card-desc {
+    font-size: 14px;
+    color: var(--gray-600);
+    margin-bottom: 28px;
+    padding-left: 46px;
+  }
+
+  /* Form Elements */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .form-grid .full-width { grid-column: 1 / -1; }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  .form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .form-group label .required {
+    color: var(--red);
+    font-size: 14px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--gray-300);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--gray-800);
+    background: var(--white);
+    transition: all 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(27,42,74,0.08);
+  }
+  .form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: var(--gray-400);
+  }
+  .form-hint {
+    font-size: 12px;
+    color: var(--gray-500);
+    margin-top: 4px;
+  }
+
+  /* Section Divider */
+  .section-divider {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0 4px;
+  }
+  .section-divider .line {
+    flex: 1;
+    height: 1px;
+    background: var(--gray-200);
+  }
+  .section-divider .label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold-dark);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Grammar Test */
+  .grammar-question {
+    background: var(--gray-50);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    border: 1px solid var(--gray-200);
+    transition: all 0.3s;
+  }
+  .grammar-question.answered {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.03);
+  }
+  .grammar-question.correct {
+    border-color: var(--green);
+    background: rgba(39,174,96,0.04);
+  }
+  .grammar-question.wrong {
+    border-color: var(--red);
+    background: rgba(231,76,60,0.04);
+  }
+  .q-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .q-number {
+    background: var(--navy);
+    color: var(--gold);
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .q-type {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(27,42,74,0.08);
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .q-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--gray-800);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .q-text .blank {
+    display: inline-block;
+    min-width: 100px;
+    border-bottom: 2px solid var(--gold);
+    margin: 0 4px;
+    text-align: center;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .option-btn {
+    padding: 10px 16px;
+    border: 1.5px solid var(--gray-300);
+    border-radius: 10px;
+    background: var(--white);
+    cursor: pointer;
+    font-size: 14px;
+    text-align: left;
+    transition: all 0.2s;
+    font-family: inherit;
+    color: var(--gray-700);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .option-btn:hover {
+    border-color: var(--navy);
+    background: rgba(27,42,74,0.02);
+  }
+  .option-btn.selected {
+    border-color: var(--navy);
+    background: rgba(27,42,74,0.06);
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .option-btn.correct-answer {
+    border-color: var(--green);
+    background: rgba(39,174,96,0.08);
+    color: var(--green);
+  }
+  .option-btn.wrong-answer {
+    border-color: var(--red);
+    background: rgba(231,76,60,0.06);
+    color: var(--red);
+  }
+  .option-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .option-btn.selected .option-letter {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .q-explanation {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: rgba(27,42,74,0.04);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--gray-700);
+    display: none;
+    line-height: 1.6;
+    border-left: 3px solid var(--gold);
+  }
+  .q-explanation.show { display: block; }
+
+  /* Test Score Display */
+  .score-display {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .score-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .score-label {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 8px;
+  }
+  .score-detail {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+  }
+  .score-detail-item {
+    text-align: center;
+  }
+  .score-detail-item .num {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+  .score-detail-item .lbl {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 2px;
+  }
+
+  /* External Test Module */
+  .external-test-card {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+    border-radius: 16px;
+    padding: 32px;
+    color: var(--white);
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .external-test-card::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.1);
+  }
+  .external-test-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: var(--gold-light);
+    position: relative;
+  }
+  .external-test-card p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .external-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    background: var(--gold);
+    color: var(--navy-dark);
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    position: relative;
+  }
+  .external-link-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+  .result-input-section {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 24px;
+    border: 1.5px dashed var(--gray-300);
+    margin-top: 16px;
+  }
+  .result-input-section h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 32px;
+    gap: 12px;
+  }
+  .btn {
+    padding: 12px 32px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--navy-light);
+    transform: translateY(-1px);
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--white);
+  }
+  .btn-gold:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    transform: translateY(-1px);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--navy);
+    border: 1.5px solid var(--gray-300);
+  }
+  .btn-outline:hover {
+    border-color: var(--navy);
+    background: rgba(27,42,74,0.03);
+  }
+  .btn-lg {
+    padding: 14px 40px;
+    font-size: 16px;
+  }
+
+  /* Progress bar */
+  .progress-bar-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+    margin-top: 16px;
+  }
+  .progress-bar {
+    height: 3px;
+    background: var(--gray-200);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    transition: width 0.4s ease;
+    border-radius: 2px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 9999;
+    animation: slideIn 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  }
+  .toast-success {
+    background: var(--green);
+    color: var(--white);
+  }
+  .toast-error {
+    background: var(--red);
+    color: var(--white);
+  }
+  .toast-info {
+    background: var(--navy);
+    color: var(--white);
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Summary */
+  .summary-section {
+    margin-bottom: 24px;
+  }
+  .summary-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--navy);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .summary-table tr {
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .summary-table td {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .summary-table td:first-child {
+    color: var(--gray-600);
+    font-weight: 600;
+    width: 140px;
+    white-space: nowrap;
+  }
+  .summary-table td:last-child {
+    color: var(--gray-800);
+  }
+  .summary-text-block {
+    background: var(--gray-50);
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--gray-700);
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+
+  /* Image export specific */
+  .image-report-wrapper {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    width: 800px;
+    background: var(--white);
+    padding: 0;
+  }
+  .image-report-wrapper .img-header {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 50%, var(--navy-light) 100%);
+    padding: 40px 36px 32px;
+    text-align: center;
+    position: relative;
+  }
+  .image-report-wrapper .img-header .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .image-report-wrapper .img-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .image-report-wrapper .img-header .sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+  }
+  .image-report-wrapper .img-header .gold-bar {
+    width: 50px;
+    height: 2px;
+    background: var(--gold);
+    margin: 10px auto;
+  }
+  .image-report-wrapper .img-info-bar {
+    background: var(--cream);
+    padding: 12px 36px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .image-report-wrapper .img-info-bar span {
+    font-size: 12px;
+    color: var(--gray-600);
+  }
+  .image-report-wrapper .img-info-bar strong {
+    color: var(--navy);
+  }
+  .image-report-wrapper .img-body {
+    padding: 24px 28px 32px;
+  }
+  .image-report-wrapper .img-body .card {
+    page-break-inside: avoid;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .options-grid { grid-template-columns: 1fr; }
+    .card { padding: 24px; }
+    .header h1 { font-size: 24px; }
+    .steps-container { gap: 0; padding: 0 10px; }
+    .step-label { display: none; }
+    .step-connector { width: 16px; }
+    .score-detail { gap: 20px; }
+  }
+
+  /* Loading overlay */
+  .loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,26,46,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    backdrop-filter: blur(4px);
+  }
+  .loading-box {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px 48px;
+    text-align: center;
+  }
+  .loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--gray-200);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  .loading-text {
+    font-size: 14px;
+    color: var(--gray-600);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-content">
+    <div class="brand">HEJUN EDUCATION</div>
+    <h1>学生背景信息调查</h1>
+    <div class="gold-line"></div>
+    <div class="subtitle">Student Background Assessment System</div>
+  </div>
+</div>
+
+<!-- Step Indicator -->
+<div class="step-indicator">
+  <div class="steps-container">
+    <div class="step-item active" onclick="goToStep(0)">
+      <div class="step-number">1</div>
+      <div class="step-label">信息采集</div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-item" onclick="goToStep(1)">
+      <div class="step-number">2</div>
+      <div class="step-label">语法测试</div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-item" onclick="goToStep(2)">
+      <div class="step-number">3</div>
+      <div class="step-label">词汇量测试</div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-item" onclick="goToStep(3)">
+      <div class="step-number">4</div>
+      <div class="step-label">性格测试</div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-item" onclick="goToStep(4)">
+      <div class="step-number">5</div>
+      <div class="step-label">报告导出</div>
+    </div>
+  </div>
+  <div class="progress-bar-container">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width: 20%"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+  <!-- Module 1: Information Collection -->
+  <div class="module-panel active" id="module-0">
+    <div class="card">
+      <div class="card-title"><div class="icon">📋</div> 基础信息采集</div>
+      <div class="card-desc">请如实填写以下信息，以便我们为您提供更精准的留学规划方案</div>
+      <div class="form-grid">
+        <!-- Basic Info -->
+        <div class="section-divider"><div class="line"></div><div class="label">个人信息</div><div class="line"></div></div>
+        <div class="form-group">
+          <label><span class="required">*</span> 姓名</label>
+          <input type="text" id="name" placeholder="请输入您的姓名">
+        </div>
+        <div class="form-group">
+          <label><span class="required">*</span> 性别</label>
+          <select id="gender">
+            <option value="">请选择</option>
+            <option value="男">男</option>
+            <option value="女">女</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><span class="required">*</span> 手机号码</label>
+          <input type="tel" id="phone" placeholder="请输入手机号码">
+        </div>
+        <div class="form-group">
+          <label>微信号</label>
+          <input type="text" id="wechat" placeholder="请输入微信号">
+        </div>
+        <div class="form-group">
+          <label>电子邮箱</label>
+          <input type="email" id="email" placeholder="请输入电子邮箱">
+        </div>
+        <div class="form-group">
+          <label>出生日期</label>
+          <input type="date" id="birthday">
+        </div>
+
+        <!-- Education -->
+        <div class="section-divider"><div class="line"></div><div class="label">教育背景</div><div class="line"></div></div>
+        <div class="form-group">
+          <label><span class="required">*</span> 当前院校</label>
+          <input type="text" id="university" placeholder="如：浙江大学">
+        </div>
+        <div class="form-group">
+          <label><span class="required">*</span> 院校层次</label>
+          <select id="universityLevel">
+            <option value="">请选择</option>
+            <option value="985">985</option>
+            <option value="211">211</option>
+            <option value="双非一本">双非一本</option>
+            <option value="二本">二本</option>
+            <option value="三本/独立学院">三本/独立学院</option>
+            <option value="专科">专科</option>
+            <option value="海外本科">海外本科</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><span class="required">*</span> 当前专业</label>
+          <input type="text" id="major" placeholder="如：计算机科学与技术">
+        </div>
+        <div class="form-group">
+          <label><span class="required">*</span> 当前年级</label>
+          <select id="grade">
+            <option value="">请选择</option>
+            <option value="大一">大一</option>
+            <option value="大二">大二</option>
+            <option value="大三">大三</option>
+            <option value="大四">大四</option>
+            <option value="已毕业">已毕业</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><span class="required">*</span> GPA</label>
+          <input type="text" id="gpa" placeholder="如：3.5/4.0 或 85/100">
+        </div>
+        <div class="form-group">
+          <label>GPA排名（如有）</label>
+          <input type="text" id="gpaRank" placeholder="如：前10%">
+        </div>
+
+        <!-- Language Scores -->
+        <div class="section-divider"><div class="line"></div><div class="label">语言成绩</div><div class="line"></div></div>
+        <div class="form-group">
+          <label>雅思成绩</label>
+          <input type="text" id="ielts" placeholder="如：7.0（听力7.5 阅读7.0 写作6.5 口语6.5）">
+        </div>
+        <div class="form-group">
+          <label>托福成绩</label>
+          <input type="text" id="toefl" placeholder="如：100（阅读28 听力26 口语23 写作23）">
+        </div>
+        <div class="form-group">
+          <label>六级成绩</label>
+          <input type="text" id="cet6" placeholder="如：520">
+        </div>
+        <div class="form-group">
+          <label>其他语言成绩</label>
+          <input type="text" id="otherLang" placeholder="如：GMAT 700 / GRE 325 / PTE 70">
+        </div>
+
+        <!-- Target -->
+        <div class="section-divider"><div class="line"></div><div class="label">申请意向</div><div class="line"></div></div>
+        <div class="form-group">
+          <label><span class="required">*</span> 目标国家/地区</label>
+          <select id="targetRegion">
+            <option value="">请选择</option>
+            <option value="中国香港">中国香港</option>
+            <option value="新加坡">新加坡</option>
+            <option value="英国">英国</option>
+            <option value="美国">美国</option>
+            <option value="澳洲">澳洲</option>
+            <option value="加拿大">加拿大</option>
+            <option value="多国联申">多国联申</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><span class="required">*</span> 目标入学时间</label>
+          <select id="targetYear">
+            <option value="">请选择</option>
+            <option value="2027 Fall">2027 Fall</option>
+            <option value="2027 Spring">2027 Spring</option>
+            <option value="2028 Fall">2028 Fall</option>
+            <option value="尚未确定">尚未确定</option>
+          </select>
+        </div>
+        <div class="form-group full-width">
+          <label>目标专业方向</label>
+          <input type="text" id="targetMajor" placeholder="如：金融学 / 数据科学 / 环境工程">
+        </div>
+
+        <!-- Experience -->
+        <div class="section-divider"><div class="line"></div><div class="label">实践经历</div><div class="line"></div></div>
+        <div class="form-group full-width">
+          <label>实习经历</label>
+          <textarea id="internship" placeholder="请列出您的实习经历，格式如：&#10;1. 2025.06-2025.09 | 某证券公司 | 投行部实习生&#10;   工作内容：参与XXX项目尽调，撰写XXX报告..."></textarea>
+          <div class="form-hint">请包含时间、公司/机构名称、职位及主要工作内容</div>
+        </div>
+        <div class="form-group full-width">
+          <label>科研经历</label>
+          <textarea id="research" placeholder="请列出您的科研经历，格式如：&#10;1. 2025.03-至今 | 导师XXX教授 | 课题：XXX&#10;   成果：发表论文/会议摘要/在研..."></textarea>
+          <div class="form-hint">请包含时间、导师/课题名称、研究成果</div>
+        </div>
+        <div class="form-group full-width">
+          <label>竞赛/获奖</label>
+          <textarea id="awards" placeholder="请列出您的竞赛和获奖经历"></textarea>
+        </div>
+        <div class="form-group full-width">
+          <label>课外活动/社团</label>
+          <textarea id="activities" placeholder="请列出您参与的课外活动和社团经历"></textarea>
+        </div>
+        <div class="form-group full-width">
+          <label>其他补充信息</label>
+          <textarea id="otherInfo" placeholder="其他您认为对申请有帮助的信息，如：海外交流经历、证书、特殊才能等"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="nextStep()">下一步：语法测试 →</button>
+    </div>
+  </div>
+
+  <!-- Module 2: Grammar Test -->
+  <div class="module-panel" id="module-1">
+    <div class="card">
+      <div class="card-title"><div class="icon">📝</div> 英语语法水平测试</div>
+      <div class="card-desc">参照雅思6.5-7.0标准，共20道题，涵盖时态、从句、虚拟语气、倒装等核心语法点。完成后自动评分。</div>
+    </div>
+
+    <div id="grammarQuestions"></div>
+
+    <div id="grammarResult" style="display:none">
+      <div class="score-display">
+        <div class="score-value" id="grammarScore">0</div>
+        <div class="score-label">语法测试得分（满分20）</div>
+        <div class="score-detail">
+          <div class="score-detail-item">
+            <div class="num" id="grammarCorrect">0</div>
+            <div class="lbl">答对</div>
+          </div>
+          <div class="score-detail-item">
+            <div class="num" id="grammarWrong">0</div>
+            <div class="lbl">答错</div>
+          </div>
+          <div class="score-detail-item">
+            <div class="num" id="grammarLevel">-</div>
+            <div class="lbl">参考等级</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="prevStep()">← 上一步</button>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-gold" id="submitGrammarBtn" onclick="submitGrammar()">提交测试</button>
+        <button class="btn btn-primary" id="nextFromGrammar" style="display:none" onclick="nextStep()">下一步：词汇量测试 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Module 3: Vocabulary Test -->
+  <div class="module-panel" id="module-2">
+    <div class="external-test-card">
+      <h3>📖 英语词汇量测试</h3>
+      <p>词汇量是留学申请的重要参考指标。建议通过以下第三方专业测试平台完成词汇量评估，然后将结果录入本系统。</p>
+      <a href="https://www.arealme.com/vocabulary-size-test/en/" target="_blank" class="external-link-btn">
+        🔗 前往 Arealme 词汇量测试 →
+      </a>
+    </div>
+    <div class="result-input-section">
+      <h4>✍️ 录入测试结果</h4>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>词汇量估算</label>
+          <input type="text" id="vocabSize" placeholder="如：8500">
+        </div>
+        <div class="form-group">
+          <label>测试来源</label>
+          <select id="vocabSource">
+            <option value="">请选择</option>
+            <option value="Arealme">Arealme 词汇量测试</option>
+            <option value="Test Your Vocab">Test Your Vocab</option>
+            <option value="My Vocabulary Size">My Vocabulary Size</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+        <div class="form-group full-width">
+          <label>测试结果详情（可选）</label>
+          <textarea id="vocabDetail" placeholder="可粘贴测试结果截图中的文字说明，或自行描述测试情况"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="prevStep()">← 上一步</button>
+      <button class="btn btn-primary" onclick="nextStep()">下一步：性格测试 →</button>
+    </div>
+  </div>
+
+  <!-- Module 4: Career Personality Test -->
+  <div class="module-panel" id="module-3">
+    <div class="external-test-card">
+      <h3>🧭 职业性格测试</h3>
+      <p>了解自己的职业性格类型，有助于选择最适合的留学专业方向和未来职业路径。建议通过以下专业测试平台完成评估。</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;position:relative">
+        <a href="https://www.16personalities.com/ch" target="_blank" class="external-link-btn">
+          🔗 16Personalities MBTI测试 →
+        </a>
+        <a href="https://www.truity.com/test/holland-code-career-test" target="_blank" class="external-link-btn" style="background:rgba(255,255,255,0.15);color:var(--gold-light)">
+          🔗 Holland 霍兰德职业测试 →
+        </a>
+      </div>
+    </div>
+    <div class="result-input-section">
+      <h4>✍️ 录入测试结果</h4>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>MBTI 性格类型</label>
+          <select id="mbtiType">
+            <option value="">请选择</option>
+            <option value="INTJ">INTJ - 建筑师</option>
+            <option value="INTP">INTP - 逻辑学家</option>
+            <option value="ENTJ">ENTJ - 指挥官</option>
+            <option value="ENTP">ENTP - 辩论家</option>
+            <option value="INFJ">INFJ - 提倡者</option>
+            <option value="INFP">INFP - 调停者</option>
+            <option value="ENFJ">ENFJ - 主人公</option>
+            <option value="ENFP">ENFP - 竞选者</option>
+            <option value="ISTJ">ISTJ - 物流师</option>
+            <option value="ISFJ">ISFJ - 守卫者</option>
+            <option value="ESTJ">ESTJ - 总经理</option>
+            <option value="ESFJ">ESFJ - 执政官</option>
+            <option value="ISTP">ISTP - 鉴赏家</option>
+            <option value="ISFP">ISFP - 探险家</option>
+            <option value="ESTP">ESTP - 企业家</option>
+            <option value="ESFP">ESFP - 表演者</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>霍兰德职业代码</label>
+          <input type="text" id="hollandCode" placeholder="如：ISA（研究型-社会型-艺术型）">
+        </div>
+        <div class="form-group full-width">
+          <label>性格测试详细描述（可选）</label>
+          <textarea id="personalityDetail" placeholder="可粘贴测试结果描述，如：MBTI各维度得分、适合的职业方向等"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="prevStep()">← 上一步</button>
+      <button class="btn btn-primary" onclick="goToSummary()">查看汇总报告 →</button>
+    </div>
+  </div>
+
+  <!-- Module 5: Summary & PDF -->
+  <div class="module-panel" id="module-4">
+    <div class="card" style="text-align:center; padding:40px">
+      <div class="card-title" style="justify-content:center"><div class="icon">📊</div> 背景调查汇总报告</div>
+      <div class="card-desc" style="padding-left:0">以下是您填写的所有信息及测试结果，确认无误后可保存为图片</div>
+    </div>
+
+    <div id="summaryContent">
+      <!-- Filled by JS -->
+    </div>
+
+    <div class="btn-row" style="justify-content:center; gap:16px; margin-top:40px">
+      <button class="btn btn-outline" onclick="prevStep()">← 返回修改</button>
+      <button class="btn btn-gold btn-lg" onclick="generateImage()">🖼️ 保存为图片</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Image Export Hidden Content -->
+<div class="image-report-wrapper" id="imageReportWrapper"></div>
+
+<script>
+// ========== State ==========
+let currentStep = 0;
+const totalSteps = 5;
+let grammarSubmitted = false;
+let grammarAnswers = {};
+
+// ========== Grammar Questions Data ==========
+const grammarQuestions = [
+  {
+    id: 1,
+    type: "时态",
+    text: "By the time the delegation arrives, the conference _______ for two hours.",
+    options: ["has been running", "will have been running", "was running", "had been running"],
+    answer: 1,
+    explanation: "主句用将来完成进行时(will have been doing)，表示到将来某个时间点为止一直在进行的动作。'by the time + 一般现在时'表示将来时间点。"
+  },
+  {
+    id: 2,
+    type: "虚拟语气",
+    text: "Had the management adopted the proposal earlier, the company _______ substantial losses.",
+    options: ["would avoid", "would have avoided", "will have avoided", "had avoided"],
+    answer: 1,
+    explanation: "与过去事实相反的虚拟语气。Had adopted = If it had adopted（倒装），主句用would have done。"
+  },
+  {
+    id: 3,
+    type: "定语从句",
+    text: "The research paper, _______ methodology has been widely debated, remains influential in the field.",
+    options: ["that", "which", "whose", "its"],
+    answer: 2,
+    explanation: "whose作关系代词，表示所属关系，修饰methodology。非限制性定语从句中不用that。"
+  },
+  {
+    id: 4,
+    type: "倒装",
+    text: "Not only _______ the deadline, but they also exceeded the quality standards.",
+    options: ["did they meet", "they met", "they did meet", "had they met"],
+    answer: 0,
+    explanation: "Not only置于句首，主句需要部分倒装。met是实义动词，用did提前构成倒装。"
+  },
+  {
+    id: 5,
+    type: "主谓一致",
+    text: "The collection of rare manuscripts, along with several historical documents, _______ to the university library last year.",
+    options: ["were donated", "was donated", "have been donated", "are donated"],
+    answer: 1,
+    explanation: "主语是'The collection'（单数），along with/together with不影响主语的单复数。谓语用单数。"
+  },
+  {
+    id: 6,
+    type: "条件句",
+    text: "Unless you _______ the documentation by Friday, the application cannot be processed.",
+    options: ["submit", "will submit", "submitted", "would submit"],
+    answer: 0,
+    explanation: "unless = if...not，引导真实条件句时，主将从现，从句用一般现在时。"
+  },
+  {
+    id: 7,
+    type: "非谓语动词",
+    text: "_______ in remote areas for years, the researcher was well acquainted with local customs.",
+    options: ["Having lived", "Living", "To live", "Lived"],
+    answer: 0,
+    explanation: "现在分词完成式Having lived表示先于主句的动作，强调live发生在was acquainted之前。"
+  },
+  {
+    id: 8,
+    type: "名词性从句",
+    text: "_______ the experiment will yield conclusive results remains to be seen.",
+    options: ["Whether", "If", "That", "What"],
+    answer: 0,
+    explanation: "whether引导主语从句，表示'是否'。if不能引导主语从句位于句首。that引导主语从句时表示确定的陈述，与remains to be seen矛盾。"
+  },
+  {
+    id: 9,
+    type: "比较结构",
+    text: "The new regulation is _______ than the one it replaced.",
+    options: ["no more effective", "not more effective", "none more effective", "no effective"],
+    answer: 0,
+    explanation: "no more...than表示'和...一样不...'（两者都不），not more...than表示'不如...'。根据语境，新规定并不比旧规定更有效。"
+  },
+  {
+    id: 10,
+    type: "介词搭配",
+    text: "The decline in biodiversity is attributed _______ a combination of habitat loss and climate change.",
+    options: ["to", "for", "with", "by"],
+    answer: 0,
+    explanation: "be attributed to是固定搭配，意为'归因于'。类似搭配：contribute to, result in, result from。"
+  },
+  {
+    id: 11,
+    type: "时态",
+    text: "The author _______ three bestselling novels before she turned thirty.",
+    options: ["has written", "had written", "wrote", "would write"],
+    answer: 1,
+    explanation: "before she turned thirty是过去时间点，'在她三十岁之前已经写了三本'，用过去完成时had written表示过去的过去。"
+  },
+  {
+    id: 12,
+    type: "虚拟语气",
+    text: "It is imperative that every participant _______ the safety protocol before commencing the trial.",
+    options: ["reviews", "review", "will review", "would review"],
+    answer: 1,
+    explanation: "It is imperative that...结构中，从句用虚拟语气，动词用原形（should + 动词原形，should可省略）。类似词：essential, vital, crucial, necessary。"
+  },
+  {
+    id: 13,
+    type: "代词",
+    text: "The university offers a range of scholarships, some of _______ are specifically designed for international students.",
+    options: ["them", "which", "those", "whom"],
+    answer: 1,
+    explanation: "介词of + 关系代词引导非限制性定语从句，先行词是scholarships（物），用which不用whom。"
+  },
+  {
+    id: 14,
+    type: "倒装",
+    text: "Only when the data _______ fully analysed can we draw reliable conclusions.",
+    options: ["are", "is", "have been", "has been"],
+    answer: 3,
+    explanation: "Only + 状语从句置于句首，主句倒装。从句中data作为集合名词在此处视为单数（the data = the dataset），且需要完成时态，用has been。"
+  },
+  {
+    id: 15,
+    type: "非谓语动词",
+    text: "The proposal _______ at the board meeting next Thursday requires careful scrutiny.",
+    options: ["to be discussed", "discussing", "being discussed", "having discussed"],
+    answer: 0,
+    explanation: "不定式作后置定语表示将来的动作。next Thursday表明是未来，用to be discussed。"
+  },
+  {
+    id: 16,
+    type: "状语从句",
+    text: "_______ the complexity of the issue, the committee decided to seek expert consultation.",
+    options: ["Given", "Giving", "Being given", "Having given"],
+    answer: 0,
+    explanation: "Given在此作介词/连词，意为'考虑到、鉴于'，引导原因状语。这是固定用法，不需要用被动形式。"
+  },
+  {
+    id: 17,
+    type: "强调结构",
+    text: "It was not until the third round of negotiations _______ a consensus was reached.",
+    options: ["that", "when", "which", "than"],
+    answer: 0,
+    explanation: "It was not until...that...是强调句型。被强调的部分是not until the third round of negotiations。"
+  },
+  {
+    id: 18,
+    type: "情态动词",
+    text: "The report _______ be ready by tomorrow — Dr. Chen has been working on it all week.",
+    options: ["should", "must", "could", "might"],
+    answer: 0,
+    explanation: "should在此表示合理推测，'按理应该'。must表示非常确定的推测（'一定'），语气过强。could/might太不确定。"
+  },
+  {
+    id: 19,
+    type: "平行结构",
+    text: "The programme aims to improve students' analytical skills, _______ their research capabilities, and foster independent thinking.",
+    options: ["enhance", "enhancing", "to enhance", "enhanced"],
+    answer: 0,
+    explanation: "三个并列的不定式短语作宾语：to improve, enhance(省略to), and foster。平行结构要求形式一致。"
+  },
+  {
+    id: 20,
+    type: "冠词",
+    text: "Despite being _______ European country, Sweden has maintained a policy of neutrality for over two centuries.",
+    options: ["a", "an", "the", "/"],
+    answer: 0,
+    explanation: "European虽以元音字母E开头，但发音是/juːrəˈpiːən/，以辅音/j/开头，用a不用an。类似：a university, a unique opportunity。"
+  }
+];
+
+// ========== Initialize Grammar Questions ==========
+function initGrammarQuestions() {
+  const container = document.getElementById('grammarQuestions');
+  container.innerHTML = grammarQuestions.map((q, idx) => `
+    <div class="grammar-question" id="q-${q.id}">
+      <div class="q-header">
+        <div class="q-number">${q.id}</div>
+        <div class="q-type">${q.type}</div>
+      </div>
+      <div class="q-text">${q.text}</div>
+      <div class="options-grid">
+        ${q.options.map((opt, oi) => `
+          <button class="option-btn" data-qid="${q.id}" data-oi="${oi}" onclick="selectOption(${q.id}, ${oi})">
+            <span class="option-letter">${String.fromCharCode(65 + oi)}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="q-explanation" id="exp-${q.id}">💡 ${q.explanation}</div>
+    </div>
+  `).join('');
+}
+
+function selectOption(qid, oi) {
+  if (grammarSubmitted) return;
+  grammarAnswers[qid] = oi;
+  // Update UI
+  document.querySelectorAll(`[data-qid="${qid}"]`).forEach(btn => {
+    btn.classList.remove('selected');
+  });
+  document.querySelector(`[data-qid="${qid}"][data-oi="${oi}"]`).classList.add('selected');
+  document.getElementById(`q-${qid}`).classList.add('answered');
+}
+
+function submitGrammar() {
+  const answered = Object.keys(grammarAnswers).length;
+  if (answered < grammarQuestions.length) {
+    if (!confirm(`您还有 ${grammarQuestions.length - answered} 道题未作答，确定提交吗？`)) return;
+  }
+
+  grammarSubmitted = true;
+  let correct = 0;
+
+  grammarQuestions.forEach(q => {
+    const userAns = grammarAnswers[q.id];
+    const isCorrect = userAns === q.answer;
+    if (isCorrect) correct++;
+
+    const qEl = document.getElementById(`q-${q.id}`);
+    qEl.classList.add(isCorrect ? 'correct' : 'wrong');
+
+    // Mark correct/wrong options
+    document.querySelectorAll(`[data-qid="${q.id}"]`).forEach(btn => {
+      const oi = parseInt(btn.dataset.oi);
+      btn.style.pointerEvents = 'none';
+      if (oi === q.answer) {
+        btn.classList.add('correct-answer');
+        btn.classList.remove('selected');
+      }
+      if (oi === userAns && !isCorrect) {
+        btn.classList.add('wrong-answer');
+        btn.classList.remove('selected');
+      }
+    });
+
+    // Show explanation
+    document.getElementById(`exp-${q.id}`).classList.add('show');
+  });
+
+  const wrong = grammarQuestions.length - correct;
+  const level = correct >= 17 ? 'C1' : correct >= 14 ? 'B2+' : correct >= 11 ? 'B2' : correct >= 8 ? 'B1+' : 'B1';
+
+  document.getElementById('grammarScore').textContent = correct;
+  document.getElementById('grammarCorrect').textContent = correct;
+  document.getElementById('grammarWrong').textContent = wrong;
+  document.getElementById('grammarLevel').textContent = level;
+  document.getElementById('grammarResult').style.display = 'block';
+  document.getElementById('submitGrammarBtn').style.display = 'none';
+  document.getElementById('nextFromGrammar').style.display = 'inline-flex';
+
+  showToast(`语法测试完成！得分：${correct}/20，参考等级：${level}`, 'success');
+}
+
+// ========== Navigation ==========
+function updateStepUI() {
+  document.querySelectorAll('.module-panel').forEach((p, i) => {
+    p.classList.toggle('active', i === currentStep);
+  });
+  document.querySelectorAll('.step-item').forEach((s, i) => {
+    s.classList.remove('active', 'completed');
+    if (i === currentStep) s.classList.add('active');
+    else if (i < currentStep) s.classList.add('completed');
+  });
+  document.querySelectorAll('.step-connector').forEach((c, i) => {
+    c.classList.toggle('completed', i < currentStep);
+  });
+  document.getElementById('progressFill').style.width = `${((currentStep + 1) / totalSteps) * 100}%`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goToStep(step) {
+  currentStep = step;
+  if (step === 4) buildSummary();
+  updateStepUI();
+}
+
+function nextStep() {
+  if (currentStep === 0) {
+    if (!validateBasicInfo()) return;
+  }
+  if (currentStep < totalSteps - 1) {
+    currentStep++;
+    if (currentStep === 4) buildSummary();
+    updateStepUI();
+  }
+}
+
+function prevStep() {
+  if (currentStep > 0) {
+    currentStep--;
+    updateStepUI();
+  }
+}
+
+function goToSummary() {
+  currentStep = 4;
+  buildSummary();
+  updateStepUI();
+}
+
+function validateBasicInfo() {
+  const required = ['name', 'gender', 'phone', 'university', 'major', 'grade', 'gpa', 'targetRegion', 'targetYear'];
+  const labels = {
+    name: '姓名', gender: '性别', phone: '手机号码', university: '当前院校',
+    major: '当前专业', grade: '当前年级', gpa: 'GPA', targetRegion: '目标国家/地区', targetYear: '目标入学时间'
+  };
+  for (let id of required) {
+    const el = document.getElementById(id);
+    if (!el.value.trim()) {
+      showToast(`请填写${labels[id]}`, 'error');
+      el.focus();
+      return false;
+    }
+  }
+  return true;
+}
+
+// ========== Build Summary ==========
+function buildSummary() {
+  const data = collectAllData();
+  const summaryEl = document.getElementById('summaryContent');
+
+  let html = '';
+
+  // Section 1: Personal Info
+  html += `<div class="card"><div class="summary-section">
+    <h3>📋 个人基本信息</h3>
+    <table class="summary-table">
+      <tr><td>姓名</td><td>${data.name}</td></tr>
+      <tr><td>性别</td><td>${data.gender}</td></tr>
+      <tr><td>手机号码</td><td>${data.phone}</td></tr>
+      <tr><td>微信号</td><td>${data.wechat || '-'}</td></tr>
+      <tr><td>电子邮箱</td><td>${data.email || '-'}</td></tr>
+      <tr><td>出生日期</td><td>${data.birthday || '-'}</td></tr>
+    </table>
+  </div></div>`;
+
+  // Section 2: Education
+  html += `<div class="card"><div class="summary-section">
+    <h3>🎓 教育背景</h3>
+    <table class="summary-table">
+      <tr><td>当前院校</td><td>${data.university}</td></tr>
+      <tr><td>院校层次</td><td>${data.universityLevel || '-'}</td></tr>
+      <tr><td>当前专业</td><td>${data.major}</td></tr>
+      <tr><td>当前年级</td><td>${data.grade}</td></tr>
+      <tr><td>GPA</td><td>${data.gpa}</td></tr>
+      <tr><td>GPA排名</td><td>${data.gpaRank || '-'}</td></tr>
+    </table>
+  </div></div>`;
+
+  // Section 3: Language
+  html += `<div class="card"><div class="summary-section">
+    <h3>🌐 语言成绩</h3>
+    <table class="summary-table">
+      <tr><td>雅思</td><td>${data.ielts || '未提供'}</td></tr>
+      <tr><td>托福</td><td>${data.toefl || '未提供'}</td></tr>
+      <tr><td>六级</td><td>${data.cet6 || '未提供'}</td></tr>
+      <tr><td>其他</td><td>${data.otherLang || '未提供'}</td></tr>
+    </table>
+  </div></div>`;
+
+  // Section 4: Target
+  html += `<div class="card"><div class="summary-section">
+    <h3>🎯 申请意向</h3>
+    <table class="summary-table">
+      <tr><td>目标地区</td><td>${data.targetRegion}</td></tr>
+      <tr><td>目标入学</td><td>${data.targetYear}</td></tr>
+      <tr><td>目标专业</td><td>${data.targetMajor || '待定'}</td></tr>
+    </table>
+  </div></div>`;
+
+  // Section 5: Experience
+  const expFields = [
+    { label: '实习经历', value: data.internship },
+    { label: '科研经历', value: data.research },
+    { label: '竞赛/获奖', value: data.awards },
+    { label: '课外活动', value: data.activities },
+    { label: '其他补充', value: data.otherInfo }
+  ];
+  html += `<div class="card"><div class="summary-section">
+    <h3>💼 实践经历</h3>`;
+  expFields.forEach(f => {
+    if (f.value) {
+      html += `<div style="margin-bottom:14px"><div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px">${f.label}</div><div class="summary-text-block">${f.value}</div></div>`;
+    }
+  });
+  html += `</div></div>`;
+
+  // Section 6: Grammar Test
+  html += `<div class="card"><div class="summary-section">
+    <h3>📝 语法测试结果</h3>`;
+  if (grammarSubmitted) {
+    const correct = grammarQuestions.filter(q => grammarAnswers[q.id] === q.answer).length;
+    const level = correct >= 17 ? 'C1' : correct >= 14 ? 'B2+' : correct >= 11 ? 'B2' : correct >= 8 ? 'B1+' : 'B1';
+    html += `<table class="summary-table">
+      <tr><td>得分</td><td>${correct} / ${grammarQuestions.length}</td></tr>
+      <tr><td>参考等级</td><td>${level}（对标雅思约 ${correct >= 17 ? '7.5+' : correct >= 14 ? '7.0' : correct >= 11 ? '6.5' : correct >= 8 ? '6.0' : '5.5'} 分语法水平）</td></tr>
+      <tr><td>答题详情</td><td>`;
+    grammarQuestions.forEach(q => {
+      const isCorrect = grammarAnswers[q.id] === q.answer;
+      html += `<span style="display:inline-block;width:24px;height:24px;border-radius:6px;text-align:center;line-height:24px;font-size:11px;font-weight:700;margin:2px;background:${isCorrect ? 'rgba(39,174,96,0.12)' : 'rgba(231,76,60,0.12)'};color:${isCorrect ? 'var(--green)' : 'var(--red)'}">${q.id}</span>`;
+    });
+    html += `</td></tr></table>`;
+  } else {
+    html += `<div class="summary-text-block" style="color:var(--gray-500)">未完成语法测试</div>`;
+  }
+  html += `</div></div>`;
+
+  // Section 7: Vocab
+  html += `<div class="card"><div class="summary-section">
+    <h3>📖 词汇量测试结果</h3>
+    <table class="summary-table">
+      <tr><td>词汇量估算</td><td>${data.vocabSize || '未提供'}</td></tr>
+      <tr><td>测试来源</td><td>${data.vocabSource || '未提供'}</td></tr>
+    </table>`;
+  if (data.vocabDetail) {
+    html += `<div style="margin-top:10px"><div class="summary-text-block">${data.vocabDetail}</div></div>`;
+  }
+  html += `</div></div>`;
+
+  // Section 8: Personality
+  html += `<div class="card"><div class="summary-section">
+    <h3>🧭 职业性格测试结果</h3>
+    <table class="summary-table">
+      <tr><td>MBTI类型</td><td>${data.mbtiType || '未提供'}</td></tr>
+      <tr><td>霍兰德代码</td><td>${data.hollandCode || '未提供'}</td></tr>
+    </table>`;
+  if (data.personalityDetail) {
+    html += `<div style="margin-top:10px"><div class="summary-text-block">${data.personalityDetail}</div></div>`;
+  }
+  html += `</div></div>`;
+
+  summaryEl.innerHTML = html;
+}
+
+function collectAllData() {
+  const fields = ['name','gender','phone','wechat','email','birthday','university','universityLevel',
+    'major','grade','gpa','gpaRank','ielts','toefl','cet6','otherLang','targetRegion',
+    'targetYear','targetMajor','internship','research','awards','activities','otherInfo',
+    'vocabSize','vocabSource','vocabDetail','mbtiType','hollandCode','personalityDetail'];
+  const data = {};
+  fields.forEach(f => {
+    const el = document.getElementById(f);
+    data[f] = el ? el.value.trim() : '';
+  });
+  return data;
+}
+
+// ========== Image Generation ==========
+async function generateImage() {
+  const data = collectAllData();
+
+  // Show loading
+  const overlay = document.createElement('div');
+  overlay.className = 'loading-overlay';
+  overlay.innerHTML = '<div class="loading-box"><div class="loading-spinner"></div><div class="loading-text">正在生成图片报告...</div></div>';
+  document.body.appendChild(overlay);
+
+  try {
+    // Build the report HTML in the hidden wrapper
+    const wrapper = document.getElementById('imageReportWrapper');
+    const summaryHTML = document.getElementById('summaryContent').innerHTML;
+
+    const grammarInfo = (() => {
+      if (!grammarSubmitted) return { correct: 0, total: grammarQuestions.length, level: '-', ieltsEquiv: '-' };
+      const correct = grammarQuestions.filter(q => grammarAnswers[q.id] === q.answer).length;
+      const level = correct >= 17 ? 'C1' : correct >= 14 ? 'B2+' : correct >= 11 ? 'B2' : correct >= 8 ? 'B1+' : 'B1';
+      const ieltsEquiv = correct >= 17 ? '7.5+' : correct >= 14 ? '7.0' : correct >= 11 ? '6.5' : correct >= 8 ? '6.0' : '5.5';
+      return { correct, total: grammarQuestions.length, level, ieltsEquiv };
+    })();
+
+    wrapper.innerHTML = `
+      <div class="img-header">
+        <div class="brand">HEJUN EDUCATION</div>
+        <h1>学生背景信息调查报告</h1>
+        <div class="gold-bar"></div>
+        <div class="sub">Student Background Assessment Report</div>
+      </div>
+      <div class="img-info-bar">
+        <span>姓名：<strong>${data.name || '-'}</strong></span>
+        <span>院校：<strong>${data.university || '-'}</strong></span>
+        <span>专业：<strong>${data.major || '-'}</strong></span>
+        <span>日期：<strong>${new Date().toLocaleDateString('zh-CN')}</strong></span>
+      </div>
+      <div class="img-body">
+        ${summaryHTML}
+      </div>
+    `;
+
+    // Make wrapper visible for rendering
+    wrapper.style.left = '0';
+    wrapper.style.zIndex = '-1';
+    wrapper.style.opacity = '1';
+
+    // Wait for fonts to render
+    await new Promise(r => setTimeout(r, 300));
+
+    const canvas = await html2canvas(wrapper, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#FFFFFF',
+      logging: false,
+      width: 800,
+      windowWidth: 800,
+    });
+
+    // Hide wrapper again
+    wrapper.style.left = '-9999px';
+    wrapper.style.zIndex = '';
+    wrapper.style.opacity = '';
+
+    // Convert canvas to image and download
+    const link = document.createElement('a');
+    const fileName = `禾君留学_学生背景调查_${data.name || '未命名'}_${new Date().toLocaleDateString('zh-CN').replace(/\//g, '-')}.png`;
+    link.download = fileName;
+    link.href = canvas.toDataURL('image/png', 1.0);
+    link.click();
+
+    showToast('图片报告已生成并保存！', 'success');
+  } catch (err) {
+    console.error(err);
+    showToast('图片生成失败，请重试', 'error');
+  } finally {
+    document.body.removeChild(overlay);
+  }
+}
+
+// ========== Toast ==========
+function showToast(msg, type = 'info') {
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transition = 'opacity 0.3s';
+    setTimeout(() => document.body.removeChild(toast), 300);
+  }, 3000);
+}
+
+// ========== Init ==========
+initGrammarQuestions();
+</script>
+
+</body>
+</html>
